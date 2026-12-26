@@ -5,7 +5,7 @@
 <script>
 (()=>{const $=i=>document.getElementById(i),SAL='87372afce4d84c20c040f2bff454ff85',IT=600000,hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));let dados=null;
 const db=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('pf-acesso',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',m),q=f(t.objectStore('k'));t.oncomplete=()=>{r.result.close();ok(q.result)};t.onerror=()=>no(t.error)}});
-const baixa=async()=>{if(!dados){const r=await fetch('app.bin?v=bddcdb11f4');if(!r.ok)throw new Error('rede');dados=new Uint8Array(await r.arrayBuffer())}return dados};
+const baixa=async()=>{if(!dados){const r=await fetch('app.bin?v=a0632661ad');if(!r.ok)throw new Error('rede');dados=new Uint8Array(await r.arrayBuffer())}return dados};
 const deriva=async s=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:hex(SAL),iterations:IT},await crypto.subtle.importKey('raw',new TextEncoder().encode(s.trim().toLowerCase()),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
 const abre=async k=>{const d=await baixa(),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12));return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()};
 const mostra=h=>{document.open();document.write(h);document.close()};
